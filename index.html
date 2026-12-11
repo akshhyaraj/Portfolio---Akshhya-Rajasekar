@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Akshhya Rajasekar | Finance Portfolio</title>
-<meta name="description" content="Finance portfolio: MBA case studies, Tableau and Power BI FP&A dashboards, and certification projects covering valuation, capital budgeting, LBO analysis, and financial modeling.">
+<meta name="description" content="Finance portfolio: MBA case studies, Tableau and Power BI FP&A dashboards, a SQL financial review, and certification projects covering valuation, capital budgeting, LBO analysis, and financial modeling.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Akshhya Rajasekar | Finance Portfolio">
-<meta property="og:description" content="Finance portfolio: MBA case studies, Tableau and Power BI FP&A dashboards, and certification projects covering valuation, capital budgeting, LBO analysis, and financial modeling.">
+<meta property="og:description" content="Finance portfolio: MBA case studies, Tableau and Power BI FP&A dashboards, a SQL financial review, and certification projects covering valuation, capital budgeting, LBO analysis, and financial modeling.">
 <meta property="og:image" content="https://akshhyaraj.github.io/Portfolio---Akshhya-Rajasekar/og_preview.png">
 <meta property="og:url" content="https://akshhyaraj.github.io/Portfolio---Akshhya-Rajasekar/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Akshhya Rajasekar | Finance Portfolio">
-<meta name="twitter:description" content="Finance portfolio: MBA case studies, Tableau and Power BI FP&A dashboards, and certification projects covering valuation, capital budgeting, LBO analysis, and financial modeling.">
+<meta name="twitter:description" content="Finance portfolio: MBA case studies, Tableau and Power BI FP&A dashboards, a SQL financial review, and certification projects covering valuation, capital budgeting, LBO analysis, and financial modeling.">
 <meta name="twitter:image" content="https://akshhyaraj.github.io/Portfolio---Akshhya-Rajasekar/og_preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -310,7 +310,37 @@
 
   <hr class="divider">
 
-  <!-- TABLEAU FP&A DASHBOARDS (FIRST) -->
+  <!-- SQL FINANCIAL ANALYSIS (FIRST) -->
+  <section class="case">
+    <p class="file-ref">PROJECT: SQL FINANCIAL ANALYSIS (SQL SERVER)</p>
+    <h2>AdventureWorks Financial Performance Review</h2>
+    <p class="team-line"><span class="tag">PERSONAL PROJECT</span>Self-directed, built in SQL Server using AdventureWorks, Microsoft's sample data warehouse for a fictional bike manufacturer.</p>
+
+    <div class="metrics">
+      <div class="metric"><span class="val">+125%</span><span class="lbl">Revenue growth, 2011–2013</span></div>
+      <div class="metric"><span class="val flag">-1.9%</span><span class="lbl">Reseller gross margin, 2013</span></div>
+      <div class="metric"><span class="val">84%</span><span class="lbl">Sales quota attainment</span></div>
+      <div class="metric"><span class="val flag">-46%</span><span class="lbl">2011 net income vs. budget</span></div>
+    </div>
+
+    <p>I built this to get hands-on practice working the way an FP&amp;A analyst does when the data lives in a warehouse rather than a spreadsheet. AdventureWorks is a fictional bike manufacturer that sells online and through resellers. Every number here comes from SQL I wrote myself, covering full years 2011 to 2013 and five questions: how revenue grew, which channels make money, how the sales team did against quota, how the year landed against budget, and how concentrated revenue is.</p>
+
+    <p>Before any analysis, I profiled every table: date coverage, row counts by month, and checks that each table had one row per order line or per salesperson-quarter. That is where I found the project's biggest issue. Reseller sales, sales quotas and finance records are dated up to four days before the period they belong to, so a January batch is dated 29 December. Grouped by calendar month, three months of 2011 looked empty, the quota table's own year and quarter columns were wrong, and 2012 growth came out at +7.4% instead of the real +44.5%. I shifted those dates by four days, rebuilt every analysis on the corrected periods, and reconciled each table back to its source totals before trusting any result.</p>
+
+    <p>Revenue more than doubled in two years, from $23.36M to $52.59M. Resellers drove 2012, and the online store drove 2013 after it began selling accessories and clothing alongside bikes. The growth story hides a profit problem, though. Resellers bring in 69–83% of revenue every year but earn almost no gross margin (-1.9% in 2013, against about 40% online). The same bikes earn 40.5% online and -4.3% through resellers, and 71 of 167 reseller products sold below cost, which points to reseller pricing rather than product cost.</p>
+
+    <p>The sales team missed quota in all 12 quarters, at about 84% attainment, and no salesperson or territory reached 100% in 2012 or 2013. Quotas follow the right seasonal pattern but sit 10–20% above what the team delivers, so the issue looks like how targets are set more than individual performance. Against the 2011 budget, net income came in 46% below plan. The revenue miss was a real 9.6% shortfall, but the expense overrun was almost entirely a $1.62M tax bill that was never budgeted. On the accounts that did have a budget, spending was slightly under plan.</p>
+
+    <p>My recommendations are to review reseller pricing and discounts, starting with the products sold below cost, and to reset quotas closer to what the team can achieve before judging individuals. Future budgets should include taxes and interest so variances reflect performance, not missing lines. Online, where most customers buy only once but repeat buyers spend twice as much, a retention program is the clearest growth lever.</p>
+
+    <p>What made this project useful to me was the least visible step. Profiling the data before analyzing it caught a problem that would have quietly distorted every result after it, and reconciling each step back to the source is what let me trust the final numbers.</p>
+
+    <p><a href="https://github.com/akshhyaraj/AdventureWorks-Financial-Review" target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule);text-decoration:none;">View the SQL files and full write-up on GitHub &rarr;</a></p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- TABLEAU FP&A DASHBOARDS -->
   <section class="case">
     <p class="file-ref">PROJECT: FP&amp;A REPORTING &amp; ANALYTICS DASHBOARDS (TABLEAU)</p>
     <h2>Consulting Firm FP&amp;A Dashboards</h2>
